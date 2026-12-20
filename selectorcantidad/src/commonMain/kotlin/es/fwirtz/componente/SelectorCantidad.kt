@@ -21,23 +21,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
-/**
- * Selector de cantidad con botones «−» y «+» y el número en el centro.
- *
- * No guarda estado: la cantidad actual llega en [cantidad] y cada pulsación avisa con
- * [onCambio] del nuevo valor, siempre dentro de [min]..[max]. El botón «−» se desactiva
- * al llegar a [min] y el «+» al llegar a [max]. Los colores, la tipografía y la forma
- * salen de `MaterialTheme`, así que se adapta al tema de la app que lo use.
- *
- * @param cantidad cantidad actual; si llega fuera de [min]..[max] se muestra ajustada al rango.
- * @param onCambio se llama con la nueva cantidad al pulsar «−» o «+».
- * @param modifier modificador aplicado al contenedor.
- * @param min valor mínimo permitido.
- * @param max valor máximo permitido.
- * @param habilitado `false` para desactivar los dos botones.
- * @param contentDescriptionQuitar texto accesible del botón «−».
- * @param contentDescriptionAnadir texto accesible del botón «+».
- */
 @Composable
 public fun SelectorCantidad(
     cantidad: Int,
@@ -115,13 +98,9 @@ private fun SelectorCantidadPreview() {
             verticalArrangement = Arrangement.spacedBy(12.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Uso normal
             SelectorCantidad(cantidad = 2, onCambio = {}, min = 0, max = 10)
-            // En el mínimo: «−» desactivado
             SelectorCantidad(cantidad = 0, onCambio = {}, min = 0, max = 10)
-            // En el máximo: «+» desactivado
             SelectorCantidad(cantidad = 10, onCambio = {}, min = 0, max = 10)
-            // Deshabilitado entero
             SelectorCantidad(cantidad = 3, onCambio = {}, min = 0, max = 10, habilitado = false)
         }
     }
