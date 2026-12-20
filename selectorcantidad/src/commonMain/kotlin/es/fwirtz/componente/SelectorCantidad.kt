@@ -1,4 +1,4 @@
-package es.halar.componentes
+package es.fwirtz.componente
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

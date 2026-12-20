@@ -5,10 +5,9 @@ plugins {
     alias(libs.plugins.androidMultiplatformLibrary)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
-    `maven-publish`
 }
 
-group = "es.halar"
+group = "es.fwirtz"
 version = "1.0.0"
 
 kotlin {
@@ -16,7 +15,7 @@ kotlin {
 
     jvm()
     android {
-        namespace = "es.halar.componentes"
+        namespace = "es.fwirtz.componente"
         compileSdk {
             version = release(libs.versions.android.compileSdk.get().toInt()) {
                 minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
@@ -36,18 +35,3 @@ kotlin {
         implementation(libs.compose.uiToolingPreview)
     }
 }
-
-// Para publicar en GitHub Packages: descomenta, pon tu usuario/repositorio y configura
-// gpr.user y gpr.key en C:\Users\<usuario>\.gradle\gradle.properties.
-// publishing {
-//     repositories {
-//         maven {
-//             name = "GitHubPackages"
-//             url = uri("https://maven.pkg.github.com/USUARIO/selectorcantidad-halar")
-//             credentials {
-//                 username = providers.gradleProperty("gpr.user").orNull
-//                 password = providers.gradleProperty("gpr.key").orNull
-//             }
-//         }
-//     }
-// }

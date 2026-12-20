@@ -1,4 +1,4 @@
-rootProject.name = "SelectorCantidad-HALAR"
+rootProject.name = "selectorcantidad-halar"
 
 pluginManagement {
     repositories {
@@ -28,5 +28,4 @@ dependencyResolutionManagement {
     }
 }
 
-include(":componentes")
-include(":composeApp")
+include(":selectorcantidad")
